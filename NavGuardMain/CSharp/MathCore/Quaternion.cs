@@ -4,6 +4,7 @@ namespace NavGuard.CSharp.MathCore;
 
 public readonly struct Quaternion
 {
+    private const double Epsilon = 1e-12;
     public double W { get; }
     public double X { get; }
     public double Y { get; }
@@ -30,7 +31,7 @@ public readonly struct Quaternion
     public Quaternion Normalize()
     {
         double length = this.Norm();
-        if (length < 0.000000000001)
+        if (length < Epsilon)
             return Quaternion.Identity;
         return new Quaternion(this.W / length, this.X / length, this.Y / length, this.Z / length);
     }
@@ -62,7 +63,31 @@ public readonly struct Quaternion
 
     public Quaternion Integrate(Vector3D omega, double dt)
     {
-        
+        Vector3D deltaTheta =  (omega * dt) ;
+        double angle = deltaTheta.Norm();
+
+        Quaternion deltaQ;
+        if (angle < Epsilon) // when angle is tiny cos(angle) ≈ 1 , sin(x) ≈ x
+        {
+            deltaQ = new Quaternion(1.0 ,deltaTheta.X /2.0 
+                                        ,deltaTheta.Y /2.0,
+                                         deltaTheta.Z / 2.0);
+        }
+        else
+        {
+            double halfAngle = angle/2;
+            double halfCos = Math.Cos(halfAngle);
+            double halfSin = Math.Sin(halfAngle);
+            Vector3D axis = deltaTheta * (1.0 / angle); // same as deltaTheta / angle (we just dont have an / operator for Vector 3d yet)
+            deltaQ = new Quaternion(halfCos,
+                        axis.X * halfSin,
+                        axis.Y * halfSin,
+                        axis.Z * halfSin);
+        }
+        Quaternion result = this * deltaQ;
+        return result.Normalize();
+
+
     }
 
 
