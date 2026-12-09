@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace NavGuard.CSharp.MathCore;
 
 public readonly struct Quaternion
