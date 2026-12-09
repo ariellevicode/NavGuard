@@ -61,6 +61,34 @@ public class Matrix
 
         set { this.data[IndexOf(row, col)] = value; }
     }
+
+    public static Matrix FromColumn(Vector3D v)
+    {
+        Matrix result = new Matrix(3,1);
+        result[0,0] = v.X;
+        result[1,0] = v.Y;
+        result[2,0] = v.Z;
+        return result;
+    }
+    public Vector3D ToVector3D()
+
+    {
+        if (Rows != 3 || Cols != 1)
+            throw new InvalidOperationException($"ToVector3D needs a 3x1 matrix, got {Rows}x{Cols}.");
+        Vector3D result = new Vector3D(this[0,0],this[1,0],this[2,0]);
+        return result;
+    }
+
+     public static Matrix Skew(Vector3D v)
+    {
+        Matrix result = new Matrix(new double[,]
+            {
+                {0,-v.Z,v.Y},
+                {v.Z,0,-v.X},
+                {-v.Y,v.X,0},
+            });
+        return result;
+    } 
     
     
     public bool ApproxEquals(Matrix other, double tolerance = 1e-9)

@@ -1,4 +1,5 @@
-using NavGuard.CSharp.MathCore;
+
+namespace NavGuard.CSharp.MathCore;
 
 public static class Cholesky
 {
