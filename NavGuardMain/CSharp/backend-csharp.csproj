@@ -11,4 +11,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\NavGuard.MathCore\NavGuard.MathCore.csproj" />
+    <ProjectReference Include="..\NavGuard.Navigation\NavGuard.Navigation.csproj" />
+  </ItemGroup>
+
 </Project>

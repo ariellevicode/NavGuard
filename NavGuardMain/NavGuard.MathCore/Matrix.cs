@@ -1,7 +1,7 @@
 using System.Text;
 
 
-namespace NavGuard.CSharp.MathCore;
+namespace NavGuard.MathCore;
 public class Matrix
 {
     private readonly double[] data;

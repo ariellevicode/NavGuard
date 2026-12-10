@@ -1,4 +1,4 @@
-namespace NavGuard.CSharp.MathCore;
+namespace NavGuard.MathCore;
 
 public readonly struct Vector3D
 {
