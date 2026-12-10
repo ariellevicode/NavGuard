@@ -88,27 +88,27 @@ public readonly struct Quaternion
 
     }
     public Matrix ToRotationMatrix()
-{
-    double ww = W * W, xx = X * X, yy = Y * Y, zz = Z * Z;
-    double xy = X * Y, xz = X * Z, yz = Y * Z;
-    double wx = W * X, wy = W * Y, wz = W * Z;
+    {
+        double ww = W * W, xx = X * X, yy = Y * Y, zz = Z * Z;
+        double xy = X * Y, xz = X * Z, yz = Y * Z;
+        double wx = W * X, wy = W * Y, wz = W * Z;
 
-    double[,] result = new double[3, 3];
+        double[,] result = new double[3, 3];
 
-    result[0, 0] = ww + xx - yy - zz;
-    result[0, 1] = 2 * (xy - wz);
-    result[0, 2] = 2 * (xz + wy);
+        result[0, 0] = ww + xx - yy - zz;
+        result[0, 1] = 2 * (xy - wz);
+        result[0, 2] = 2 * (xz + wy);
 
-    result[1, 0] = 2 * (xy + wz);
-    result[1, 1] = ww - xx + yy - zz;
-    result[1, 2] = 2 * (yz - wx);
+        result[1, 0] = 2 * (xy + wz);
+        result[1, 1] = ww - xx + yy - zz;
+        result[1, 2] = 2 * (yz - wx);
 
-    result[2, 0] = 2 * (xz - wy);
-    result[2, 1] = 2 * (yz + wx);
-    result[2, 2] = ww - xx - yy + zz;
+        result[2, 0] = 2 * (xz - wy);
+        result[2, 1] = 2 * (yz + wx);
+        result[2, 2] = ww - xx - yy + zz;
 
-    return new Matrix(result);
-}
+        return new Matrix(result);
+    }
 
 
 
