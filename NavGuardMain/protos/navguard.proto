@@ -1,0 +1,335 @@
+syntax = "proto3";
+
+package navguard.v1;
+
+option csharp_namespace = "NavGuard.Protos.V1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+
+// contract between the NavGuard server and the NavGuard client.
+
+// some of these dont necessarily NEED to be here , but theyre in the proto incase we want to show them in the gui.
+// Conventions used across this file
+
+
+
+// basic types
+
+message Vector3d {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+}
+
+message Quaternion {
+  double w = 1;
+  double x = 2;
+  double y = 3;
+  double z = 4;
+}
+
+// geodetic point.
+message GeoPoint {
+  double lat_deg = 1;
+  double lon_deg = 2;
+  double alt_m = 3;
+}
+
+message GetByIdRequest {
+  string id = 1;
+}
+
+
+
+
+// enums 
+
+// which source the navigation engine is currently relying on.
+enum NavMode {
+  NAV_MODE_UNSPECIFIED = 0;
+  NAV_MODE_GNSS_INS = 1;            // INS corrected by GPS
+  NAV_MODE_VO_INS = 2;              // GPS rejected, INS corrected by VO
+  NAV_MODE_INS_ONLY = 3;            // no correction
+}
+
+// the three IMM models.
+enum GnssCondition {
+  GNSS_CONDITION_UNSPECIFIED = 0;
+  GNSS_CONDITION_NOMINAL = 1;
+  GNSS_CONDITION_JAMMED = 2;
+  GNSS_CONDITION_SPOOFED = 3;
+}
+
+// what the integrity monitor decided to do with a measurement.
+enum MeasurementDecision {
+  MEASUREMENT_DECISION_UNSPECIFIED = 0;
+  MEASUREMENT_DECISION_ACCEPTED = 1;
+  MEASUREMENT_DECISION_REJECTED = 2;
+}
+
+// where the measurement came from.
+enum MeasurementSource {
+  MEASUREMENT_SOURCE_UNSPECIFIED = 0;
+  MEASUREMENT_SOURCE_GNSS_POSITION = 1;
+  MEASUREMENT_SOURCE_VO = 2;
+}
+
+// which detection layer raised an event.
+enum DetectionLayer {
+  DETECTION_LAYER_UNSPECIFIED = 0;
+  DETECTION_LAYER_NIS_GATE = 1;
+  DETECTION_LAYER_RAIM = 2;
+  DETECTION_LAYER_CUSUM = 3;
+  DETECTION_LAYER_IMM = 4;
+}
+
+// roles for the app (might change later)
+enum Role {
+  ROLE_VIEWER = 0;
+  ROLE_RESEARCHER = 1;
+  ROLE_ADMIN = 2;
+}
+
+enum RunStatus {
+  RUN_STATUS_UNSPECIFIED = 0;
+  RUN_STATUS_PENDING = 1;           // record created, background task not started
+  RUN_STATUS_RUNNING = 2;
+  RUN_STATUS_COMPLETED = 3;
+  RUN_STATUS_FAILED = 4;            
+  RUN_STATUS_CANCELLED = 5;         // stopped by the user
+}
+
+
+enum AttackType {
+  ATTACK_TYPE_UNSPECIFIED = 0;
+  ATTACK_TYPE_JAMMING = 1;
+  ATTACK_TYPE_SPOOF_JUMP = 2;
+  ATTACK_TYPE_SPOOF_DRIFT = 3;
+}
+
+
+//  users (not sure if were keeping this)
+
+
+message User {
+  string id = 1;
+  string username = 2;
+  Role role = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message AuditLogEntry {
+  int64 id = 1;
+  string user_id = 2;
+  string username = 3;
+  string action = 4;                
+  string entity_type = 5;           
+  string entity_id = 6;
+  google.protobuf.Timestamp at = 7;
+}
+
+
+// scenarios
+
+// a saved flight route.
+message Scenario {
+  string id = 1;
+  string owner_user_id = 2;
+  string name = 3;
+  GeoPoint origin = 4;              // point A, clicked on the map
+  GeoPoint destination = 5;         // point B
+  google.protobuf.Timestamp created_at = 6;
+}
+
+
+
+
+// runs
+
+message Run {
+  string id = 1;
+  string scenario_id = 2;
+  string owner_user_id = 3;
+  bool enable_vo = 4;               // run with or without VO backup
+  RunStatus status = 5;
+  string failure_reason = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp started_at = 8;   // t_us = 0 of this run
+  google.protobuf.Timestamp finished_at = 9;
+  bool has_attack_log = 10;         // detection metrics exist only after import
+  RunMetrics metrics = 11;          // filled when COMPLETED
+}
+
+// 
+message RunMetrics {
+  double position_rmse_m = 1;
+  double max_position_error_m = 2;
+  double mean_detection_latency_s = 3;   // only if we make the attack log
+  uint32 false_alarms = 4;                // only if we make the attack log
+  uint32 missed_detections = 5;           // only if we make the attack log
+  double time_without_gnss_s = 6;
+  double error_growth_without_gnss_mps = 7;  // how fast the error grows while GPS is rejected
+}
+
+// one discrete event from the integrity monitor.
+message DetectionEvent {
+  string id = 1;
+  string run_id = 2;
+  int64 t_us = 3;
+  DetectionLayer layer = 4;
+  GnssCondition classified_as = 5;
+  MeasurementDecision decision = 6;
+  string description = 7;           
+}
+
+// one attack from the attackers exported log (only if we make some kind of attack log)
+message AttackRecord {
+  AttackType type = 1;
+  google.protobuf.Timestamp started_at = 2;
+  google.protobuf.Timestamp ended_at = 3;
+}
+
+
+// telemetry
+
+// one 100 Hz step only what the client draws.
+
+message TelemetrySample {
+  uint64 seq = 1;                   // +1 per sample, used to resume after a disconnect
+  int64 t_us = 2;
+  GeoPoint truth = 3;               // where the helicopter really is
+  GeoPoint estimate = 4;            // where NavGuard thinks it is
+  double heading_deg = 5;           // for the helicopter icon
+  double position_error_m = 6;      // |truth - estimate|
+  NavMode nav_mode = 7;
+  GnssCondition gnss_condition = 8; // current IMM classification
+}
+
+// list of samples 
+// so we can send multiple samples at once instead of senfing 100 every second
+// the front doesnt need to update 100 a second anyway
+message TelemetryBatch {
+  repeated TelemetrySample samples = 1;
+}
+
+message NavModeChanged {
+  int64 t_us = 1;
+  NavMode previous = 2;
+  NavMode current = 3;
+}
+
+message RunStatusChanged {
+  RunStatus status = 1;
+  string message = 2;
+}
+
+// samples [from_seq, to_seq] were dropped for this slow client.
+message TelemetryGap {
+  uint64 from_seq = 1;
+  uint64 to_seq = 2;
+}
+
+// everything that can come down the live stream.
+// Batches arrive at ~10 Hz; events are sent immediately.
+message TelemetryEnvelope {
+  string run_id = 1;
+  oneof payload {
+    TelemetryBatch batch = 10;
+    DetectionEvent detection = 11;
+    NavModeChanged mode_changed = 12;
+    RunStatusChanged status_changed = 13;
+    TelemetryGap gap = 14;
+  }
+}
+
+
+// services
+
+//  auth
+service AuthService {
+  rpc Login(LoginRequest) returns (LoginResponse);                 // anonymous
+  rpc RefreshToken(RefreshTokenRequest) returns (LoginResponse);   // any role
+  rpc GetCurrentUser(google.protobuf.Empty) returns (User);        // any role
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  User user = 4;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+//  scenarios
+service ScenarioService {
+  rpc CreateScenario(CreateScenarioRequest) returns (Scenario);              // RESEARCHER
+  rpc GetScenario(GetByIdRequest) returns (Scenario);                        // VIEWER
+  rpc ListScenarios(PageRequest) returns (ListScenariosResponse);            // VIEWER
+  rpc DeleteScenario(GetByIdRequest) returns (google.protobuf.Empty);        // RESEARCHER (owner)
+}
+
+message CreateScenarioRequest {
+  string name = 1;
+  GeoPoint origin = 2;
+  GeoPoint destination = 3;
+}
+
+message ListScenariosResponse {
+  repeated Scenario scenarios = 1;
+  string next_page_token = 2;
+}
+
+//  filter configs
+service FilterConfigService {
+  rpc GetDefaultFilterConfig(google.protobuf.Empty) returns (FilterConfig);  // VIEWER
+}
+
+//  runs
+// StartRun only opens the run and returns at once; the computation runs in a
+// background task. The client then calls TelemetryService.Subscribe.
+service RunService {
+  rpc StartRun(StartRunRequest) returns (Run);                               
+  rpc StopRun(GetByIdRequest) returns (Run);                                 
+  rpc GetRun(GetByIdRequest) returns (Run);                                  
+  rpc ListRuns(ListRunsRequest) returns (ListRunsResponse);                  
+  rpc DeleteRun(GetByIdRequest) returns (google.protobuf.Empty);             
+  rpc GetRunEvents(GetByIdRequest) returns (GetRunEventsResponse);           
+  rpc CompareRuns(CompareRunsRequest) returns (CompareRunsResponse);        
+  rpc ImportAttackLog(ImportAttackLogRequest) returns (Run);                 
+}
+
+message StartRunRequest {
+  string scenario_id = 1;
+  string filter_config_id = 2;      // empty = default config
+  bool enable_vo = 3;
+}
+
+message ListRunsRequest {
+  PageRequest page = 1;
+  string scenario_id = 2;           // optional filter
+}
+
+message ListRunsResponse {
+  repeated Run runs = 1;
+  string next_page_token = 2;
+}
+
+message GetRunEventsResponse {
+  repeated DetectionEvent detections = 1;
+  repeated NavModeChanged mode_changes = 2;
+  repeated AttackRecord attacks = 3;      // from the imported log, if any
+}
+
+
+
+
