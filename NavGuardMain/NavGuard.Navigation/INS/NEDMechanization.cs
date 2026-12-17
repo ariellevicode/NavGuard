@@ -4,7 +4,10 @@ namespace NavGuard.Navigation.Ins;
 using NavGuard.MathCore;
 
 
-
+/// <summary>
+/// INS implelntation using NED (with the assumption the earth is flat.)
+/// 
+/// </summary>
 public class NEDMechanization : IMechanization
 {
     public const double Gravity = 9.81;
@@ -16,8 +19,9 @@ public class NEDMechanization : IMechanization
         Quaternion q = s.Attitude.Integrate(imu.AngularRate, dt);
         Vector3D forceNed = q.RotateVector(imu.Accelerometer);
         Vector3D accelerationNed = forceNed + new Vector3D(0.0, 0.0, Gravity);
-        Vector3D vNew = s.Velocity + accelerationNed * dt;
-        Vector3D pNew = s.Position + (vNew + s.Velocity) * 0.5 * dt;
+        Vector3D vNew = s.Velocity + accelerationNed * dt; // simple euler step
+        Vector3D pNew = s.Position + (vNew + s.Velocity) * 0.5 * dt; // the trapezoid area under the graph
+        
         return new NavState(pNew, vNew, q, s.TimeSec + dt);
 
 
