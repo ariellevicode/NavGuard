@@ -1,7 +1,9 @@
 using System.Numerics;
 using NavGuard.MathCore;
 
-
+/// <summary>
+/// create random nois in a gaussian format as to simulate real life IMU noise.
+/// </summary>
 
 namespace NavGuard.Simulation;
 public class RandomGaussian
