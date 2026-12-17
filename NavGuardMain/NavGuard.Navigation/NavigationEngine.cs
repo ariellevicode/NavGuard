@@ -1,4 +1,8 @@
 namespace NavGuard.Navigation;
+/// <summary>
+/// runs the INS Mechanization for a period of time
+/// 
+/// </summary>
 public class NavigationEngine
 {
     private IMechanization _mechanization;
