@@ -67,9 +67,7 @@ public readonly struct Quaternion
         Quaternion deltaQ;
         if (angle < Epsilon) // when angle is tiny cos(angle) ≈ 1 , sin(x) ≈ x
         {
-            deltaQ = new Quaternion(1.0 ,deltaTheta.X /2.0 
-                                        ,deltaTheta.Y /2.0,
-                                         deltaTheta.Z / 2.0);
+            deltaQ = new Quaternion(1.0 ,deltaTheta.X /2.0 ,deltaTheta.Y /2.0,deltaTheta.Z / 2.0);
         }
         else
         {
