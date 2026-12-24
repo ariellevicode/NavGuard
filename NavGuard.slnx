@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/FCC/">
     <Project Path="FCC/NavGuard.Navigation/NavGuard.Navigation.csproj" />
+    <Project Path="FCC/NavGuard.Fcc.Server/NavGuard.Fcc.Server.csproj" />
   </Folder>
   <Folder Name="/Shared/">
     <Project Path="Shared/NavGuard.MathCore/NavGuard.MathCore.csproj" />
