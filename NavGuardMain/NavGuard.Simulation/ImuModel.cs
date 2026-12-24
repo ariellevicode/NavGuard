@@ -1,7 +1,7 @@
 
 namespace NavGuard.Simulation;
 using NavGuard.MathCore;
-using NavGuard.Navigation;
+using NavGuard.Shared;
 /// <summary>
 /// simulated IMU model , uses the known bias and random noise.
 /// </summary>

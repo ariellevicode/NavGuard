@@ -1,5 +1,5 @@
 using NavGuard.MathCore;
-namespace NavGuard.Navigation;
+namespace NavGuard.Shared;
 
 /// <summary>
 /// what the INS knows at a given moment (in NED format)

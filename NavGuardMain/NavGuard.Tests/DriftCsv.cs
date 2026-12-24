@@ -1,5 +1,7 @@
+using NavGuard.Simulation;
+using NavGuard.Shared;
 using static System.Globalization.CultureInfo;
-namespace NavGuard.Simulation;
+namespace NavGuard.Tests;
 using NavGuard.MathCore;
 using NavGuard.Navigation;
 using NavGuard.Navigation.Ins;

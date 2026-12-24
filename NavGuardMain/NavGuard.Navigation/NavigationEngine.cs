@@ -1,3 +1,4 @@
+using NavGuard.Shared;
 namespace NavGuard.Navigation;
 /// <summary>
 /// runs the INS Mechanization for a period of time

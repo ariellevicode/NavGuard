@@ -1,3 +1,4 @@
+using NavGuard.Shared;
 namespace NavGuard.Navigation.Ins;
 
 

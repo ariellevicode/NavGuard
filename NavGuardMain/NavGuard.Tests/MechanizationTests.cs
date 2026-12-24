@@ -1,3 +1,4 @@
+using NavGuard.Shared;
 using NavGuard.MathCore;
 using NavGuard.Navigation;
 using NavGuard.Navigation.Ins;

@@ -1,5 +1,5 @@
 using NavGuard.MathCore;
-namespace NavGuard.Navigation;
+namespace NavGuard.Shared;
 /// <summary>
 /// single sample of the IMU
 /// this the input of the INS at any given moment

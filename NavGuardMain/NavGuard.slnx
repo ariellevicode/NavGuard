@@ -4,6 +4,7 @@
   </Folder>
   <Project Path="NavGuard.MathCore/NavGuard.MathCore.csproj" />
   <Project Path="NavGuard.Navigation/NavGuard.Navigation.csproj" />
+  <Project Path="NavGuard.Shared/NavGuard.Shared.csproj" />
   <Project Path="NavGuard.Simulation/NavGuard.Simulation.csproj" />
   <Project Path="NavGuard.Tests/NavGuard.Tests.csproj" />
 </Solution>
