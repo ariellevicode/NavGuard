@@ -12,8 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\NavGuard.MathCore\NavGuard.MathCore.csproj" />
-    <ProjectReference Include="..\..\Shared\NavGuard.Shared\NavGuard.Shared.csproj" />
+    <ProjectReference Include="..\NavGuard.Simulation\NavGuard.Simulation.csproj" />
   </ItemGroup>
 
 </Project>
