@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\NavGuard.MathCore\NavGuard.MathCore.csproj" />
-    <ProjectReference Include="..\NavGuard.Shared\NavGuard.Shared.csproj" />
+    <ProjectReference Include="..\..\Shared\NavGuard.MathCore\NavGuard.MathCore.csproj" />
+    <ProjectReference Include="..\..\Shared\NavGuard.Shared\NavGuard.Shared.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

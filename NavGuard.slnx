@@ -1,10 +1,16 @@
 <Solution>
-  <Folder Name="/CSharp/">
-    <Project Path="CSharp/backend-csharp.csproj" />
+  <Folder Name="/NAV/">
+    <Project Path="NAV/NavGuard.Nav.Server/NavGuard.Nav.Server.csproj" />
+    <Project Path="NAV/NavGuard.Simulation/NavGuard.Simulation.csproj" />
   </Folder>
-  <Project Path="NavGuard.MathCore/NavGuard.MathCore.csproj" />
-  <Project Path="NavGuard.Navigation/NavGuard.Navigation.csproj" />
-  <Project Path="NavGuard.Shared/NavGuard.Shared.csproj" />
-  <Project Path="NavGuard.Simulation/NavGuard.Simulation.csproj" />
-  <Project Path="NavGuard.Tests/NavGuard.Tests.csproj" />
+  <Folder Name="/FCC/">
+    <Project Path="FCC/NavGuard.Navigation/NavGuard.Navigation.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/NavGuard.MathCore/NavGuard.MathCore.csproj" />
+    <Project Path="Shared/NavGuard.Shared/NavGuard.Shared.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/NavGuard.Tests/NavGuard.Tests.csproj" />
+  </Folder>
 </Solution>

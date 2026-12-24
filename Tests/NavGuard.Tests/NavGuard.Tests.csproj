@@ -20,11 +20,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CSharp\backend-csharp.csproj" />
-    <ProjectReference Include="..\NavGuard.MathCore\NavGuard.MathCore.csproj" />
-    <ProjectReference Include="..\NavGuard.Navigation\NavGuard.Navigation.csproj" />
-    <ProjectReference Include="..\NavGuard.Simulation\NavGuard.Simulation.csproj" />
-    <ProjectReference Include="..\NavGuard.Shared\NavGuard.Shared.csproj" />
+    <ProjectReference Include="..\..\Shared\NavGuard.MathCore\NavGuard.MathCore.csproj" />
+    <ProjectReference Include="..\..\Shared\NavGuard.Shared\NavGuard.Shared.csproj" />
+    <ProjectReference Include="..\..\NAV\NavGuard.Simulation\NavGuard.Simulation.csproj" />
+    <ProjectReference Include="..\..\FCC\NavGuard.Navigation\NavGuard.Navigation.csproj" />
   </ItemGroup>
 
 </Project>
