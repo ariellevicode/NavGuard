@@ -7,6 +7,9 @@
     <Project Path="FCC/NavGuard.Navigation/NavGuard.Navigation.csproj" />
     <Project Path="FCC/NavGuard.Fcc.Server/NavGuard.Fcc.Server.csproj" />
   </Folder>
+  <Folder Name="/Attacker/">
+    <Project Path="Attacker/NavGuard.Attacker.Server/NavGuard.Attacker.Server.csproj" />
+  </Folder>
   <Folder Name="/Shared/">
     <Project Path="Shared/NavGuard.MathCore/NavGuard.MathCore.csproj" />
     <Project Path="Shared/NavGuard.Shared/NavGuard.Shared.csproj" />
