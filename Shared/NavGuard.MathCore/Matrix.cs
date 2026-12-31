@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 
@@ -187,6 +188,41 @@ public class Matrix
                 result.data[j * Rows + i] = this.data[i * Cols + j];  
         return result;
     }
+
+    public Matrix GetBlock(int row, int col, int rows, int cols)
+    {
+        if (row < 0 || row > this.Rows - rows)
+            throw new ArgumentOutOfRangeException(nameof(row));
+        if (col < 0 || col > this.Cols - cols)
+            throw new ArgumentOutOfRangeException(nameof(col));
+
+        Matrix result = new Matrix(rows, cols);
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                result[i, j] = this[row + i, col + j];
+            }
+        }
+        return result;
+    }
+    public void SetBlock(int row, int col, Matrix block)
+    {
+        ArgumentNullException.ThrowIfNull(block);
+        if (row < 0 || row > this.Rows - block.Rows)
+        throw new ArgumentOutOfRangeException(nameof(row));
+        if (col < 0 || col > this.Cols - block.Cols)
+        throw new ArgumentOutOfRangeException(nameof(col));
+        for (int i = 0; i < block.Rows;i++)
+        {
+            for (int j = 0; j < block.Cols; j++)
+            {
+                this[i + row, j + col] = block[i, j];
+            }
+        }
+    }
+
+    
 
     public override string ToString()
     {
